@@ -40,17 +40,11 @@ class MainActivity : AppCompatActivity() {
                 }
             ) {
                 when (uiState) {
-                    is MainViewUiState.Loading -> {
-                        // TODO: make the loading screen
-                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-                    }
-                    is MainViewUiState.ServerAddressNeeded -> {
-                        ServerAddressGate(viewModel)
-                    }
-                    is MainViewUiState.Success -> {
-                        OpenCityApp(settingsRepo = appContainer.settingsRepository)
-                    }
+                    // TODO: make the loading screen
+                    is MainViewUiState.Loading -> { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
+                    is MainViewUiState.ServerAddressNeeded -> { ServerAddressGate(viewModel) }
                     is MainViewUiState.Error -> TODO()
+                    is MainViewUiState.Success -> { OpenCityApp(appContainer = appContainer) }
                     else -> throw Error("INVALID MainViewUiState DETECTED!!")
                 }
             }

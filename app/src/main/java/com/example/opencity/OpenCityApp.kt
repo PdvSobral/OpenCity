@@ -38,6 +38,7 @@ import com.example.opencity.app_navigation.routes.MapNavRoute
 import com.example.opencity.app_navigation.routes.NotificationsNavRoute
 import com.example.opencity.app_navigation.routes.ReportNavSubRouteReportDetail
 import com.example.opencity.app_navigation.routes.ReportsNavRoute
+import com.example.opencity.storage.AppContainer
 import com.example.opencity.storage.AppSettings
 import com.example.opencity.storage.AppSettingsInterface
 import com.example.opencity.ui.screens.ApplicationSettingsScreen
@@ -68,9 +69,8 @@ private fun Context.findActivity(): Activity? {
 
 
 @Composable
-fun OpenCityApp(
-    settingsRepo: AppSettingsInterface
-) {
+fun OpenCityApp(appContainer: AppContainer) {
+    val settingsRepo = appContainer.settingsRepository
     val settings by produceState<AppSettings?>(initialValue = null, key1 = settingsRepo) { settingsRepo.getSettings().collect { value = it } }
     val currentSettings = settings
     if (currentSettings == null) {
@@ -101,28 +101,20 @@ fun OpenCityApp(
     BackHandler(enabled = true, onBack = { handleBack() })
 
     Column (modifier = Modifier.fillMaxSize()){
-        Scaffold(
-            bottomBar = {
-                NavigationBar {
-                    TOP_LEVEL_ROUTES.forEach { topLevelRoute ->
-                        val isSelected = topLevelRoute == navigationStack.topLevelKey
-                        NavigationBarItem(
-                            selected = isSelected,
-                            onClick = {
-                                navigationStack.addTopLevel(topLevelRoute)
-                            },
-                            icon = {
-                                Icon(
-                                    imageVector = topLevelRoute.icon,
-                                    contentDescription = stringResource(topLevelRoute.labelResourceId)
-                                )
-                            },
-                            label = { Text(stringResource(topLevelRoute.labelResourceId)) }
-                        )
-                    }
-                }
-            }
-        ) { innerPadding ->
+        Scaffold( bottomBar = { NavigationBar { TOP_LEVEL_ROUTES.forEach { topLevelRoute ->
+            val isSelected = topLevelRoute == navigationStack.topLevelKey
+            NavigationBarItem(
+                selected = isSelected,
+                onClick = { navigationStack.addTopLevel(topLevelRoute) },
+                icon = {
+                    Icon(
+                        imageVector = topLevelRoute.icon,
+                        contentDescription = stringResource(topLevelRoute.labelResourceId)
+                    )
+                },
+                label = { Text(stringResource(topLevelRoute.labelResourceId)) }
+            )
+        }}}) { innerPadding ->
             NavDisplay(
                 modifier = Modifier.padding(innerPadding),
                 backStack = navigationStack.backStack,
@@ -161,8 +153,8 @@ fun OpenCityApp(
                     }
                     entry<ReportNavSubRouteReportDetail> {
                         ReportDetailScreen(
-                            reportId = it.reportId,
-                            onReturn = { navigationStack.removeLast() }
+                            onReturn = { navigationStack.removeLast() },
+                            reportId = it.reportId
                         )
                     }
                 },

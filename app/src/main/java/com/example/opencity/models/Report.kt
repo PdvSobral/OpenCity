@@ -4,10 +4,13 @@ import android.content.Context
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.room3.Entity
+import androidx.room3.PrimaryKey
 import com.example.opencity.R
 
+@Entity(tableName = "reports")
 data class Report(
-    val id: Int,
+    @PrimaryKey val id: Int,
     val title: String,
     val category: String,
     val description: String,
