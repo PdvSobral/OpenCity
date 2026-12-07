@@ -20,12 +20,11 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.example.opencity.app_navigation.NavigationStack
@@ -39,8 +38,6 @@ import com.example.opencity.app_navigation.routes.NotificationsNavRoute
 import com.example.opencity.app_navigation.routes.ReportNavSubRouteReportDetail
 import com.example.opencity.app_navigation.routes.ReportsNavRoute
 import com.example.opencity.storage.AppContainer
-import com.example.opencity.storage.AppSettings
-import com.example.opencity.storage.AppSettingsInterface
 import com.example.opencity.ui.screens.ApplicationSettingsScreen
 import com.example.opencity.ui.screens.AccountScreen
 import com.example.opencity.ui.screens.MapScreen
@@ -49,6 +46,7 @@ import com.example.opencity.ui.screens.ReportsScreen
 import com.example.opencity.ui.screens.NotificationSettingsScreen
 import com.example.opencity.ui.screens.ReportDetailScreen
 import com.example.opencity.ui.screens.SecuritySettingsScreen
+import com.example.opencity.ui.view_models.MapViewModel
 
 
 private val TOP_LEVEL_ROUTES : List<TopLevelRoute> = listOf(
@@ -71,17 +69,13 @@ private fun Context.findActivity(): Activity? {
 @Composable
 fun OpenCityApp(appContainer: AppContainer) {
     val settingsRepo = appContainer.settingsRepository
-    val settings by produceState<AppSettings?>(initialValue = null, key1 = settingsRepo) { settingsRepo.getSettings().collect { value = it } }
-    val currentSettings = settings
-    if (currentSettings == null) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-        return
-    }
+    // From what I gather, if whithin a module {}, viewModel {} is auto lazy
+    // are we whithin a module? No idea. Did I test it? Kinda. Did I find an answer? Not really.
+    val mapModel = viewModel { MapViewModel(appContainer.settingsRepository, appContainer.reportsRepository) }
 
     val navigationStack = remember { NavigationStack<Any>(MapNavRoute) }
     val context = LocalContext.current
     var lastBackPressTime by remember { mutableLongStateOf(0L) }
-
     // code block that handles the backButton press
     val handleBack = {
         if (navigationStack.removeLast()) { lastBackPressTime = 0L }
@@ -94,7 +88,6 @@ fun OpenCityApp(appContainer: AppContainer) {
             }
         }
     }
-
     // From testing, BackHandler is overwritten by the Navigation when the stack can go back.
     // If it knows it cannot go back, it let's the system handle the call
     // still, it might be wrong and think it cannot when it can, so be ready anyway
@@ -106,12 +99,7 @@ fun OpenCityApp(appContainer: AppContainer) {
             NavigationBarItem(
                 selected = isSelected,
                 onClick = { navigationStack.addTopLevel(topLevelRoute) },
-                icon = {
-                    Icon(
-                        imageVector = topLevelRoute.icon,
-                        contentDescription = stringResource(topLevelRoute.labelResourceId)
-                    )
-                },
+                icon = { Icon(imageVector = topLevelRoute.icon, contentDescription = stringResource(topLevelRoute.labelResourceId)) },
                 label = { Text(stringResource(topLevelRoute.labelResourceId)) }
             )
         }}}) { innerPadding ->
@@ -123,7 +111,7 @@ fun OpenCityApp(appContainer: AppContainer) {
                 // still, it might be wrong and think it can when it cannot, so be ready anyway
                 onBack = { handleBack() },
                 entryProvider = entryProvider {
-                    entry<MapNavRoute>{ MapScreen(onCreateReport = {}, currentSettings.mapOrientationMode) }
+                    entry<MapNavRoute>{ MapScreen(onCreateReport = {}, mapViewModel=mapModel) }
                     entry<ReportsNavRoute>{ ReportsScreen(onReportClick = { navigationStack.add(ReportNavSubRouteReportDetail(it)) }) }
                     entry<NotificationsNavRoute>{ NotificationsScreen() }
                     entry<AccountNavRoute>{

@@ -13,11 +13,12 @@ class OpenCityApplication : Application() {
 }
 
 class AppContainer(context: Context) {
+    // Miscellaneous values
+    private val database = Room.databaseBuilder(context,AppDatabase::class.java, "opencity.db").build()
+
+    // Repositories
     val settingsRepository: AppSettingsInterface by lazy { AppSettingsRepository(context.applicationContext) }
     val languageRepository: LanguageRepositoryInterface by lazy { LanguageRepository() }
-
-    val database = Room.databaseBuilder(context,AppDatabase::class.java, "opencity.db").build()
-
     val reportsRepository: ReportsRepositoryInterface by lazy { ReportsRepository(database.reportsDao()) }
 
     /*
