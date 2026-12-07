@@ -112,6 +112,7 @@ fun MapScreen(
 @Composable
 private fun getCompassOrientation(mode: MapOrientationMode): Float {
     var azimuthDegrees by remember { mutableFloatStateOf(0f) }
+    @Suppress("REDUNDANT_ELSE_IN_WHEN")
     when (mode) {
         MapOrientationMode.COMPASS -> {
             // TODO: Later, it will be tied to the map. for now, it itself has the de sensor orientation.
