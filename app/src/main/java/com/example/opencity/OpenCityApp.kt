@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -67,7 +68,7 @@ private fun Context.findActivity(): Activity? {
 
 
 @Composable
-fun OpenCityApp(appContainer: AppContainer) {
+fun OpenCityApp(appContainer: AppContainer, keepScreenOn: Boolean) {
     val settingsRepo = appContainer.settingsRepository
     // From what I gather, if whithin a module {}, viewModel {} is auto lazy
     // are we whithin a module? No idea. Did I test it? Kinda. Did I find an answer? Not really.
@@ -93,8 +94,9 @@ fun OpenCityApp(appContainer: AppContainer) {
     // still, it might be wrong and think it cannot when it can, so be ready anyway
     BackHandler(enabled = true, onBack = { handleBack() })
 
-    Column (modifier = Modifier.fillMaxSize()){
-        Scaffold( bottomBar = { NavigationBar { TOP_LEVEL_ROUTES.forEach { topLevelRoute ->
+    Scaffold(
+        modifier = Modifier.fillMaxSize().then(if (keepScreenOn) Modifier.keepScreenOn() else Modifier),
+        bottomBar = { NavigationBar { TOP_LEVEL_ROUTES.forEach { topLevelRoute ->
             val isSelected = topLevelRoute == navigationStack.topLevelKey
             NavigationBarItem(
                 selected = isSelected,
@@ -102,51 +104,51 @@ fun OpenCityApp(appContainer: AppContainer) {
                 icon = { Icon(imageVector = topLevelRoute.icon, contentDescription = stringResource(topLevelRoute.labelResourceId)) },
                 label = { Text(stringResource(topLevelRoute.labelResourceId)) }
             )
-        }}}) { innerPadding ->
-            NavDisplay(
-                modifier = Modifier.padding(innerPadding),
-                backStack = navigationStack.backStack,
-                // From testing, onBack is called when the stack can go back.
-                // If it knows it cannot go back, it let's the system handle the call
-                // still, it might be wrong and think it can when it cannot, so be ready anyway
-                onBack = { handleBack() },
-                entryProvider = entryProvider {
-                    entry<MapNavRoute>{ MapScreen(onCreateReport = {}, mapViewModel=mapModel) }
-                    entry<ReportsNavRoute>{ ReportsScreen(onReportClick = { navigationStack.add(ReportNavSubRouteReportDetail(it)) }) }
-                    entry<NotificationsNavRoute>{ NotificationsScreen() }
-                    entry<AccountNavRoute>{
-                        AccountScreen(
-                            onAppSettings = { navigationStack.add(AccountNavSubRouteApplicationSettings) },
-                            onNotificationSettings = { navigationStack.add(AccountNavSubRouteNotificationSettings) },
-                            onSecuritySettings = { navigationStack.add(AccountNavSubRouteSecuritySettings) }
-                        )
-                    }
-                    entry<AccountNavSubRouteApplicationSettings>{
-                        ApplicationSettingsScreen(
-                            onReturn = { navigationStack.removeLast() },
-                            settingsRepo = settingsRepo
-                        )
-                    }
-                    entry<AccountNavSubRouteNotificationSettings>{
-                        NotificationSettingsScreen(
-                            onReturn = { navigationStack.removeLast() },
-                            settingsRepo = settingsRepo
-                        )
-                    }
-                    entry<AccountNavSubRouteSecuritySettings>{
-                        SecuritySettingsScreen(
-                            onReturn = { navigationStack.removeLast() },
-                            settingsRepo = settingsRepo
-                        )
-                    }
-                    entry<ReportNavSubRouteReportDetail> {
-                        ReportDetailScreen(
-                            onReturn = { navigationStack.removeLast() },
-                            reportId = it.reportId
-                        )
-                    }
-                },
-            )
-        }
+        }}}
+    ) { innerPadding ->
+        NavDisplay(
+            modifier = Modifier.padding(innerPadding),
+            backStack = navigationStack.backStack,
+            // From testing, onBack is called when the stack can go back.
+            // If it knows it cannot go back, it let's the system handle the call
+            // still, it might be wrong and think it can when it cannot, so be ready anyway
+            onBack = { handleBack() },
+            entryProvider = entryProvider {
+                entry<MapNavRoute>{ MapScreen(onCreateReport = {}, mapViewModel=mapModel) }
+                entry<ReportsNavRoute>{ ReportsScreen(onReportClick = { navigationStack.add(ReportNavSubRouteReportDetail(it)) }) }
+                entry<NotificationsNavRoute>{ NotificationsScreen() }
+                entry<AccountNavRoute>{
+                    AccountScreen(
+                        onAppSettings = { navigationStack.add(AccountNavSubRouteApplicationSettings) },
+                        onNotificationSettings = { navigationStack.add(AccountNavSubRouteNotificationSettings) },
+                        onSecuritySettings = { navigationStack.add(AccountNavSubRouteSecuritySettings) }
+                    )
+                }
+                entry<AccountNavSubRouteApplicationSettings>{
+                    ApplicationSettingsScreen(
+                        onReturn = { navigationStack.removeLast() },
+                        settingsRepo = settingsRepo
+                    )
+                }
+                entry<AccountNavSubRouteNotificationSettings>{
+                    NotificationSettingsScreen(
+                        onReturn = { navigationStack.removeLast() },
+                        settingsRepo = settingsRepo
+                    )
+                }
+                entry<AccountNavSubRouteSecuritySettings>{
+                    SecuritySettingsScreen(
+                        onReturn = { navigationStack.removeLast() },
+                        settingsRepo = settingsRepo
+                    )
+                }
+                entry<ReportNavSubRouteReportDetail> {
+                    ReportDetailScreen(
+                        onReturn = { navigationStack.removeLast() },
+                        reportId = it.reportId
+                    )
+                }
+            },
+        )
     }
 }

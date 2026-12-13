@@ -7,8 +7,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
 import com.example.opencity.R
+import kotlinx.serialization.Serializable
 
 @Entity(tableName = "reports")
+@Serializable
 data class Report(
     @PrimaryKey val id: Int,
     val title: String,

@@ -24,9 +24,11 @@ class MainViewModel(
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<MainViewUiState>(MainViewUiState.Loading)
     private val _theme = MutableStateFlow(DarkModeType.AUTO)
+    private val _keepScreenOn = MutableStateFlow(false)
     private val _languages = MutableStateFlow<List<AppLanguage>>(listOf())
     val uiState: StateFlow<MainViewUiState> = _uiState.asStateFlow()
     val theme: StateFlow<DarkModeType> = _theme.asStateFlow()
+    val keepScreenOn: StateFlow<Boolean> = _keepScreenOn.asStateFlow()
 
     // carrega os dados uma vez, quando o ViewModel é criado
     init { carregar() }
@@ -39,6 +41,7 @@ class MainViewModel(
                 else { throw e }
             }.collect { settings ->
                 _theme.value = settings.themeMode
+                _keepScreenOn.value = settings.keepScreenOn
                 if (settings.serverAddress.takeIf { it.isNotBlank() } == null) { _uiState.value = MainViewUiState.ServerAddressNeeded }
                 else { _uiState.value = MainViewUiState.Success }
             }

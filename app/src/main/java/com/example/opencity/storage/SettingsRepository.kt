@@ -21,6 +21,7 @@ class AppSettingsRepository (
     override fun getSettings(): Flow<AppSettings> {
         return context.settingsDataStore.data.map { prefs ->
             AppSettings(
+                keepScreenOn = Settings.KEEP_SCREEN_ON.readFrom(prefs),
                 serverAddress = Settings.SERVER_ADDRESS.readFrom(prefs),
                 notificationsEnabled = Settings.NOTIFICATIONS_ENABLED.readFrom(prefs),
                 themeMode = Settings.THEME_MODE.readFrom(prefs),
@@ -89,10 +90,18 @@ object Settings {
         encode = { it },
         decode = { it }
     )
+
+    val KEEP_SCREEN_ON = SettingOption(
+        key = booleanPreferencesKey("keep_screen_on"),
+        defaultValue = false,
+        encode = { it },
+        decode = { it }
+    )
 }
 
 
 data class AppSettings(
+    val keepScreenOn: Boolean = Settings.KEEP_SCREEN_ON.defaultValue,
     val serverAddress: String = Settings.SERVER_ADDRESS.defaultValue,
     val notificationsEnabled: Boolean = Settings.NOTIFICATIONS_ENABLED.defaultValue,
     val themeMode: DarkModeType = Settings.THEME_MODE.defaultValue,

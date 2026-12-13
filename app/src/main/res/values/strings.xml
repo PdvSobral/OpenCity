@@ -119,4 +119,6 @@
     <string name="report_detail_add_comment">Write a comment</string>
     <string name="report_detail_send">Post comment</string>
     <string name="language_system_default">System Default</string>
+    <string name="settings_screen_keepscreenon_switch_title">Keep Screen On</string>
+    <string name="settings_screen_keepscreenon_switch_description">Keep screen on while using the app</string>
 </resources>

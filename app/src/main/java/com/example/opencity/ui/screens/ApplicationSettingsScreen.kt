@@ -66,7 +66,12 @@ fun ApplicationSettingsScreen(
             Settings.THEME_MODE,
             mode
         ); } }
-
+    val keepScreenOn = currentSettings.keepScreenOn
+    fun saveKeepScreenOn(mode: Boolean) { scope.launch {
+        settingsRepo.setSettingValue(
+            Settings.KEEP_SCREEN_ON,
+            mode
+        ); } }
     var animationsEnabled by rememberSaveable { mutableStateOf(true) }
 
     val mapOrientation = currentSettings.mapOrientationMode
@@ -153,6 +158,13 @@ fun ApplicationSettingsScreen(
                             ),
                             selectedValue = darkModeType,
                             onValueSelected = { selected -> saveDarkModeType(selected)}
+                        )
+                        SettingsDivider()
+                        SettingsSwitch(
+                            title = stringResource(R.string.settings_screen_keepscreenon_switch_title),
+                            description = stringResource(R.string.settings_screen_keepscreenon_switch_description), //nao sei como meter o \n
+                            checked = keepScreenOn,
+                            onCheckedChange = { saveKeepScreenOn(it) }
                         )
                         SettingsDivider()
                         SettingsSwitch(

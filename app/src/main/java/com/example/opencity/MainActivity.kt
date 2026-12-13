@@ -31,6 +31,7 @@ class MainActivity : AppCompatActivity() {
             val viewModel = viewModel { MainViewModel(appContainer.settingsRepository, appContainer.languageRepository) }
             val uiState by viewModel.uiState.collectAsStateWithLifecycle();
             val theme by viewModel.theme.collectAsStateWithLifecycle();
+            val keepScreenOn by viewModel.keepScreenOn.collectAsStateWithLifecycle();
 
             OpenCityTheme(
                 darkTheme = when (theme) {
@@ -44,7 +45,7 @@ class MainActivity : AppCompatActivity() {
                     is MainViewUiState.Loading -> { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
                     is MainViewUiState.ServerAddressNeeded -> { ServerAddressGate(viewModel) }
                     is MainViewUiState.Error -> TODO()
-                    is MainViewUiState.Success -> { OpenCityApp(appContainer = appContainer) }
+                    is MainViewUiState.Success -> { OpenCityApp(appContainer = appContainer, keepScreenOn = keepScreenOn) }
                     else -> throw Error("INVALID MainViewUiState DETECTED!!")
                 }
             }
