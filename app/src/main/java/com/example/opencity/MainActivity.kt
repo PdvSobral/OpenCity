@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.opencity.models.enums.DarkModeType
-import com.example.opencity.storage.OpenCityApplication
+import com.example.opencity.data.OpenCityApplication
 import com.example.opencity.ui.screens.ServerAddressGate
 import com.example.opencity.ui.theme.OpenCityTheme
 import com.example.opencity.ui.view_models.MainViewModel
@@ -28,7 +28,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val viewModel = viewModel { MainViewModel(appContainer.settingsRepository, appContainer.languageRepository) }
+            val viewModel = viewModel { MainViewModel(appContainer.settingsRepository, appContainer.languageRepository, appContainer::changeBaseUrl) }
             val uiState by viewModel.uiState.collectAsStateWithLifecycle();
             val theme by viewModel.theme.collectAsStateWithLifecycle();
             val keepScreenOn by viewModel.keepScreenOn.collectAsStateWithLifecycle();

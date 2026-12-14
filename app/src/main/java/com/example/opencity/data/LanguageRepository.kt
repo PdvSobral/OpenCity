@@ -1,6 +1,5 @@
-package com.example.opencity.storage
+package com.example.opencity.data
 
-import android.content.Context
 import com.example.opencity.R
 import com.example.opencity.models.AppLanguage
 

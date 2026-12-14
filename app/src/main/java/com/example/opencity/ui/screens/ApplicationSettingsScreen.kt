@@ -39,9 +39,9 @@ import com.example.opencity.ui.components.settings.SettingsSingleFromMultiple
 import com.example.opencity.ui.components.settings.SettingsOption
 import com.example.opencity.models.enums.DarkModeType
 import com.example.opencity.models.enums.MapOrientationMode
-import com.example.opencity.storage.AppSettings
-import com.example.opencity.storage.AppSettingsInterface
-import com.example.opencity.storage.Settings
+import com.example.opencity.data.AppSettings
+import com.example.opencity.data.AppSettingsInterface
+import com.example.opencity.data.Settings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 

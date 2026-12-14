@@ -1,4 +1,4 @@
-package com.example.opencity.storage
+package com.example.opencity.data
 
 import android.content.Context
 import androidx.datastore.preferences.core.Preferences

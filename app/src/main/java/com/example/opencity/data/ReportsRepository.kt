@@ -1,4 +1,4 @@
-package com.example.opencity.storage
+package com.example.opencity.data
 
 import kotlinx.coroutines.CancellationException
 import com.example.opencity.models.Report

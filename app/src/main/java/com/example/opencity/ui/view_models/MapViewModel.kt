@@ -4,10 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.opencity.models.Report
 import com.example.opencity.models.enums.MapOrientationMode
-import com.example.opencity.storage.AppSettingsInterface
-import com.example.opencity.storage.ReportsError
-import com.example.opencity.storage.ReportsRepositoryInterface
-import com.example.opencity.storage.RepositoryResult
+import com.example.opencity.data.AppSettingsInterface
+import com.example.opencity.data.ReportsError
+import com.example.opencity.data.ReportsRepositoryInterface
+import com.example.opencity.data.RepositoryResult
 import com.example.opencity.ui.view_models.ui_states.MapViewUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

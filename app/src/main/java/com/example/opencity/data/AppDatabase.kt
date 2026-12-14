@@ -1,4 +1,4 @@
-package com.example.opencity.storage
+package com.example.opencity.data
 
 import androidx.room3.Database
 import androidx.room3.RoomDatabase

@@ -4,10 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.opencity.models.AppLanguage
 import com.example.opencity.models.enums.DarkModeType
-import com.example.opencity.storage.AppSettingsInterface
-import com.example.opencity.storage.LanguageRepository
-import com.example.opencity.storage.LanguageRepositoryInterface
-import com.example.opencity.storage.Settings
+import com.example.opencity.data.AppSettingsInterface
+import com.example.opencity.data.LanguageRepositoryInterface
+import com.example.opencity.data.Settings
 import com.example.opencity.ui.view_models.ui_states.MainViewUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,6 +20,7 @@ import java.io.IOException
 class MainViewModel(
     private val settingsRepo: AppSettingsInterface,
     private val languageRepository: LanguageRepositoryInterface,
+    private val setBaseUrl: (String) -> Unit,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<MainViewUiState>(MainViewUiState.Loading)
     private val _theme = MutableStateFlow(DarkModeType.AUTO)
@@ -43,14 +43,18 @@ class MainViewModel(
                 _theme.value = settings.themeMode
                 _keepScreenOn.value = settings.keepScreenOn
                 if (settings.serverAddress.takeIf { it.isNotBlank() } == null) { _uiState.value = MainViewUiState.ServerAddressNeeded }
-                else { _uiState.value = MainViewUiState.Success }
+                else {
+                    setBaseUrl(settings.serverAddress) // will also need it's own validation system
+                    _uiState.value = MainViewUiState.Success
+                }
             }
         }
     }
 
     fun setServerAddress(address: String) {
         viewModelScope.launch {
-            settingsRepo.setSettingValue(Settings.SERVER_ADDRESS, address);
+            setBaseUrl(address) // will need check
+            settingsRepo.setSettingValue(Settings.SERVER_ADDRESS, address)
         }
     }
 }

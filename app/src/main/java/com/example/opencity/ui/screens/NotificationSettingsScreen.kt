@@ -23,8 +23,8 @@ import com.example.opencity.ui.components.TopBar
 import com.example.opencity.ui.components.settings.SettingsDivider
 import com.example.opencity.ui.components.settings.SettingsSection
 import com.example.opencity.ui.components.settings.SettingsSwitch
-import com.example.opencity.storage.AppSettings
-import com.example.opencity.storage.AppSettingsInterface
+import com.example.opencity.data.AppSettings
+import com.example.opencity.data.AppSettingsInterface
 
 
 @Composable

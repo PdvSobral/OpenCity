@@ -6,15 +6,12 @@ import android.content.ContextWrapper
 import android.os.SystemClock
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.material3.Scaffold
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -38,7 +35,7 @@ import com.example.opencity.app_navigation.routes.MapNavRoute
 import com.example.opencity.app_navigation.routes.NotificationsNavRoute
 import com.example.opencity.app_navigation.routes.ReportNavSubRouteReportDetail
 import com.example.opencity.app_navigation.routes.ReportsNavRoute
-import com.example.opencity.storage.AppContainer
+import com.example.opencity.data.AppContainer
 import com.example.opencity.ui.screens.ApplicationSettingsScreen
 import com.example.opencity.ui.screens.AccountScreen
 import com.example.opencity.ui.screens.MapScreen
@@ -71,7 +68,7 @@ private fun Context.findActivity(): Activity? {
 fun OpenCityApp(appContainer: AppContainer, keepScreenOn: Boolean) {
     val settingsRepo = appContainer.settingsRepository
     // From what I gather, if whithin a module {}, viewModel {} is auto lazy
-    // are we whithin a module? No idea. Did I test it? Kinda. Did I find an answer? Not really.
+    // are we whithin a module? No idea. Did I test it? Kinda. Di-d I find an answer? Not really.
     val mapModel = viewModel { MapViewModel(appContainer.settingsRepository, appContainer.reportsRepository) }
 
     val navigationStack = remember { NavigationStack<Any>(MapNavRoute) }
