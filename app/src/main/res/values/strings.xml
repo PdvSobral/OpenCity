@@ -136,4 +136,5 @@
     <string name="language_system_default">System Default</string>
     <string name="settings_screen_keepscreenon_switch_title">Keep Screen On</string>
     <string name="settings_screen_keepscreenon_switch_description">Keep screen on while using the app</string>
+    <string name="settings_component_singlefromlist_current">Currently selected</string>
 </resources>

@@ -132,6 +132,7 @@
     <string name="language_system_default">Definição do Sistema</string>
     <string name="settings_screen_keepscreenon_switch_title">Manter Ecrã Ligado</string>
     <string name="settings_screen_keepscreenon_switch_description">Manter o ecrã ligado enquando usa a aplicação</string>
+    <string name="settings_component_singlefromlist_current">Atualmente selecionado</string>
 
 
 </resources>
