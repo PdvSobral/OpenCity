@@ -12,7 +12,8 @@ import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.concurrent.TimeUnit
-import kotlin.text.set
+import android.util.Log
+
 
 class OpenCityApplication : Application() {
     lateinit var container: AppContainer
@@ -67,5 +68,8 @@ class AppContainer(context: Context) {
     }
 
     // Will have to return errors if invalid or success if success
-    fun changeBaseUrl(url: String) { currentBaseUrl = parseBaseUrl(url) }
+    fun changeBaseUrl(url: String) {
+        currentBaseUrl = parseBaseUrl(url)
+        Log.i("AppContainer", "Base URL changed to ${currentBaseUrl.scheme}://${currentBaseUrl.host}:${currentBaseUrl.port}${currentBaseUrl.encodedPath}")
+    }
 }

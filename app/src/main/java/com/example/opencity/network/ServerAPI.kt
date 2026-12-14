@@ -18,5 +18,14 @@ interface ServerAPI {
     /* Exemplo da stora
     @GET("products/category/{category}")
     suspend fun getClothes(@Path("category") category: String): List<ClothingModel>
+
+    @GET("reportes")
+    suspend fun listar(@Query("freguesia") freguesia: String): List<ReporteDto>
+    @POST("reportes")
+    suspend fun criar(@Body reporte: NovoReporteDto): ReporteDto
+    @PATCH("reportes/{id}")
+    suspend fun alterarEstado(@Path("id") id: Int, @Body estado: EstadoDto): ReporteDto
+    @DELETE("reportes/{id}")
+    suspend fun apagar(@Path("id") id: Int): Response<Unit>
     */
 }
