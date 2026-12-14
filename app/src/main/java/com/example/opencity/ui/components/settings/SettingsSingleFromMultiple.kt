@@ -33,7 +33,7 @@ fun <T> SettingsSingleFromMultiple(
         Text(
             text = title,
             modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp),
-            style = MaterialTheme.typography.titleSmall
+            style = MaterialTheme.typography.bodyLarge
         )
         Text(
             text = description,
