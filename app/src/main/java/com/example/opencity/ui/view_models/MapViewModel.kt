@@ -7,7 +7,8 @@ import com.example.opencity.models.enums.MapOrientationMode
 import com.example.opencity.data.AppSettingsInterface
 import com.example.opencity.data.ReportsError
 import com.example.opencity.data.ReportsRepositoryInterface
-import com.example.opencity.data.RepositoryResult
+import com.example.opencity.data.ReportsRepositoryResult
+import com.example.opencity.ui.view_models.MapReportResult.*
 import com.example.opencity.ui.view_models.ui_states.MapViewUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -50,12 +51,12 @@ class MapViewModel(
 
     suspend fun getReportById(reportId: Int): MapReportResult {
         return when (val result = reportsRepo.getReportById(reportId)) {
-            is RepositoryResult.Success -> MapReportResult.Success(result.value)
-            is RepositoryResult.Failure -> {
+            is ReportsRepositoryResult.Success -> Success(result.value)
+            is ReportsRepositoryResult.Failure -> {
                 when (result.error) {
-                    is ReportsError.NotFound -> MapReportResult.NotFound
+                    is ReportsError.NotFound -> NotFound
                     is ReportsError.StorageError,
-                    is ReportsError.IdMismatch -> MapReportResult.LoadError
+                    is ReportsError.IdMismatch -> LoadError
                 }
             }
         }

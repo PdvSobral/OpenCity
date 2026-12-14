@@ -28,7 +28,12 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val viewModel = viewModel { MainViewModel(appContainer.settingsRepository, appContainer.languageRepository, appContainer::changeBaseUrl) }
+            val viewModel = viewModel { MainViewModel(
+                settingsRepo = appContainer.settingsRepository,
+                languageRepository = appContainer.languageRepository,
+                serverRepository = appContainer.serverRepository,
+                setBaseUrl = appContainer::changeBaseUrl)
+            }
             val uiState by viewModel.uiState.collectAsStateWithLifecycle();
             val theme by viewModel.theme.collectAsStateWithLifecycle();
             val keepScreenOn by viewModel.keepScreenOn.collectAsStateWithLifecycle();

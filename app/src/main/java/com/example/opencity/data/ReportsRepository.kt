@@ -4,9 +4,9 @@ import kotlinx.coroutines.CancellationException
 import com.example.opencity.models.Report
 
 
-sealed interface RepositoryResult<out T> {
-    data class Success<T>(val value: T) : RepositoryResult<T>
-    data class Failure(val error: ReportsError) : RepositoryResult<Nothing>
+sealed interface ReportsRepositoryResult<out T> {
+    data class Success<T>(val value: T) : ReportsRepositoryResult<T>
+    data class Failure(val error: ReportsError) : ReportsRepositoryResult<Nothing>
 }
 sealed interface ReportsError {
     data class NotFound(val id: Int) : ReportsError
@@ -16,10 +16,10 @@ sealed interface ReportsError {
 
 
 interface ReportsRepositoryInterface {
-    suspend fun getReports(): RepositoryResult<List<Report>>
-    suspend fun getReportById(id: Int): RepositoryResult<Report>
-    suspend fun updateReportById(id: Int, updatedReport: Report): RepositoryResult<Unit>
-    suspend fun createNewReport(reportObject: Report): RepositoryResult<Unit>
+    suspend fun getReports(): ReportsRepositoryResult<List<Report>>
+    suspend fun getReportById(id: Int): ReportsRepositoryResult<Report>
+    suspend fun updateReportById(id: Int, updatedReport: Report): ReportsRepositoryResult<Unit>
+    suspend fun createNewReport(reportObject: Report): ReportsRepositoryResult<Unit>
 }
 
 
@@ -27,37 +27,37 @@ interface ReportsRepositoryInterface {
 class ReportsRepository(
     private val reportsDao: ReportsDao
 ) : ReportsRepositoryInterface {
-    override suspend fun getReports(): RepositoryResult<List<Report>> {
-        return try { RepositoryResult.Success(reportsDao.getReports()) }
+    override suspend fun getReports(): ReportsRepositoryResult<List<Report>> {
+        return try { ReportsRepositoryResult.Success(reportsDao.getReports()) }
         catch (e: CancellationException) { throw e }
-        catch (e: Exception) { RepositoryResult.Failure(ReportsError.StorageError(e)) }
+        catch (e: Exception) { ReportsRepositoryResult.Failure(ReportsError.StorageError(e)) }
     }
 
-    override suspend fun getReportById(id: Int): RepositoryResult<Report> {
+    override suspend fun getReportById(id: Int): ReportsRepositoryResult<Report> {
         return try {
-            val report = reportsDao.getReportById(id) ?: return RepositoryResult.Failure(ReportsError.NotFound(id))
-            RepositoryResult.Success(report)
+            val report = reportsDao.getReportById(id) ?: return ReportsRepositoryResult.Failure(ReportsError.NotFound(id))
+            ReportsRepositoryResult.Success(report)
         }
         catch (e: CancellationException) { throw e }
-        catch (e: Exception) { RepositoryResult.Failure(ReportsError.StorageError(e)) }
+        catch (e: Exception) { ReportsRepositoryResult.Failure(ReportsError.StorageError(e)) }
     }
 
-    override suspend fun updateReportById(id: Int, updatedReport: Report): RepositoryResult<Unit> {
-        if (updatedReport.id != id) {return RepositoryResult.Failure(ReportsError.IdMismatch(id, updatedReport.id)) }
+    override suspend fun updateReportById(id: Int, updatedReport: Report): ReportsRepositoryResult<Unit> {
+        if (updatedReport.id != id) {return ReportsRepositoryResult.Failure(ReportsError.IdMismatch(id, updatedReport.id)) }
         return try {
-            if (reportsDao.updateReport(updatedReport) == 0) { RepositoryResult.Failure(ReportsError.NotFound(id)) }
-            else { RepositoryResult.Success(Unit) }
+            if (reportsDao.updateReport(updatedReport) == 0) { ReportsRepositoryResult.Failure(ReportsError.NotFound(id)) }
+            else { ReportsRepositoryResult.Success(Unit) }
         }
         catch (e: CancellationException) { throw e }
-        catch (e: Exception) { RepositoryResult.Failure(ReportsError.StorageError(e)) }
+        catch (e: Exception) { ReportsRepositoryResult.Failure(ReportsError.StorageError(e)) }
     }
 
-    override suspend fun createNewReport(reportObject: Report): RepositoryResult<Unit> {
+    override suspend fun createNewReport(reportObject: Report): ReportsRepositoryResult<Unit> {
         return try {
             reportsDao.insertReport(reportObject)
-            RepositoryResult.Success(Unit)
+            ReportsRepositoryResult.Success(Unit)
         }
         catch (e: CancellationException) { throw e }
-        catch (e: Exception) { RepositoryResult.Failure(ReportsError.StorageError(e)) }
+        catch (e: Exception) { ReportsRepositoryResult.Failure(ReportsError.StorageError(e)) }
     }
 }

@@ -42,6 +42,7 @@ class AppContainer(context: Context) {
                 .encodedPath(newPath)
                 .build()
             ).build()
+        Log.d("AppContainer", "Hitting URL: ${updatedRequest.url}")
         chain.proceed(updatedRequest)
     }.connectTimeout(10, TimeUnit.SECONDS).readTimeout(15, TimeUnit.SECONDS).build()
     private val jsonParser = Json { ignoreUnknownKeys = true }
