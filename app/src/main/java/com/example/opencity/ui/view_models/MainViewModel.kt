@@ -37,7 +37,6 @@ class MainViewModel(
     private val _uiState = MutableStateFlow<MainViewUiState>(MainViewUiState.Loading)
     private val _theme = MutableStateFlow(DarkModeType.AUTO)
     private val _keepScreenOn = MutableStateFlow(false)
-    private val _languages = MutableStateFlow<List<AppLanguage>>(listOf())
     val uiState: StateFlow<MainViewUiState> = _uiState.asStateFlow()
     val theme: StateFlow<DarkModeType> = _theme.asStateFlow()
     val keepScreenOn: StateFlow<Boolean> = _keepScreenOn.asStateFlow()
@@ -81,4 +80,10 @@ class MainViewModel(
             settingsRepo.setSettingValue(Settings.SERVER_ADDRESS, address)
         }
     }
+
+    fun getLanguages(): List<AppLanguage> { return languageRepository.getLanguages() }
+
+    fun setAppLanguage(newLang: AppLanguage) { languageRepository.setAppLanguage(newLang) }
+
+    fun getAppLanguage(): AppLanguage? { return languageRepository.getAppLanguage() }
 }

@@ -137,4 +137,9 @@
     <string name="settings_screen_keepscreenon_switch_title">Keep Screen On</string>
     <string name="settings_screen_keepscreenon_switch_description">Keep screen on while using the app</string>
     <string name="settings_component_singlefromlist_current">Currently selected</string>
+    <string name="application_settings_language_exit_button">Exit</string>
+    <string name="application_settings_language_list_title">Choose a language...</string>
+    <string name="application_settings_language_button_text">Select language</string>
+    <string name="application_settings_language_description">Language to use for the application</string>
+    <string name="application_settings_language_title">Language</string>
 </resources>

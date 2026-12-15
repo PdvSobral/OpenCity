@@ -15,7 +15,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.example.opencity.R
-import com.example.opencity.models.LanguageOption
 import com.example.opencity.ui.components.mainview.AddressForm
 import com.example.opencity.ui.components.mainview.Instructions
 import com.example.opencity.ui.components.mainview.LanguageSelectorButton
@@ -89,12 +88,10 @@ fun ServerAddressGate(
         contentAlignment = Alignment.Center
     ) {
         LanguageSelectorButton(
-            languages = listOf( // TODO: Pull from LanguageRepository
-                LanguageOption(stringResource(R.string.language_system_default), null, null),
-                LanguageOption(stringResource(R.string.language_english), R.drawable.flag_en, "en"),
-                LanguageOption(stringResource(R.string.language_portuguese), R.drawable.flag_pt_pt, "pt-PT")
-            ),
-            modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(16.dp)
+            currentlySelected = viewModel.getAppLanguage(),
+            languages = viewModel.getLanguages(),
+            modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(16.dp),
+            onSelect = viewModel::setAppLanguage
         )
         Card(
             modifier = Modifier.fillMaxWidth().widthIn(max = 1000.dp).padding(24.dp),

@@ -15,7 +15,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,7 +43,7 @@ fun <T> SettingsSingleFromList(
     onValueSelected: (T) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
+    var showLanguageDialog by remember { mutableStateOf(false) }
     Row(
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -124,7 +124,7 @@ private fun <T> ListDialog(
 @Preview(showBackground = true)
 @Composable
 private fun SettingsSingleFromListPreview() {
-    var currentLanguage by rememberSaveable { mutableStateOf("en") }
+    var currentLanguage by remember { mutableStateOf("en") }
     SettingsSingleFromList(
         title = "Title",
         description = "Linguaje da application",

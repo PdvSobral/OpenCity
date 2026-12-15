@@ -44,6 +44,7 @@ import com.example.opencity.ui.screens.ReportsScreen
 import com.example.opencity.ui.screens.NotificationSettingsScreen
 import com.example.opencity.ui.screens.ReportDetailScreen
 import com.example.opencity.ui.screens.SecuritySettingsScreen
+import com.example.opencity.ui.view_models.ApplicationSettingsViewModel
 import com.example.opencity.ui.view_models.MapViewModel
 
 
@@ -70,6 +71,7 @@ fun OpenCityApp(appContainer: AppContainer, keepScreenOn: Boolean) {
     // From what I gather, if whithin a module {}, viewModel {} is auto lazy
     // are we whithin a module? No idea. Did I test it? Kinda. Di-d I find an answer? Not really.
     val mapModel = viewModel { MapViewModel(appContainer.settingsRepository, appContainer.reportsRepository) }
+    val appSetgnsModel = viewModel { ApplicationSettingsViewModel(appContainer.settingsRepository, appContainer.languageRepository) }
 
     val navigationStack = remember { NavigationStack<Any>(MapNavRoute) }
     val context = LocalContext.current
@@ -124,7 +126,7 @@ fun OpenCityApp(appContainer: AppContainer, keepScreenOn: Boolean) {
                 entry<AccountNavSubRouteApplicationSettings>{
                     ApplicationSettingsScreen(
                         onReturn = { navigationStack.removeLast() },
-                        settingsRepo = settingsRepo
+                        viewModel = appSetgnsModel
                     )
                 }
                 entry<AccountNavSubRouteNotificationSettings>{

@@ -15,46 +15,33 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.ui.res.painterResource
-import com.example.opencity.models.LanguageOption
+import androidx.compose.ui.res.stringResource
+import com.example.opencity.models.AppLanguage
 
 
 @Composable
 fun LanguageSelectorButton(
-    languages: List<LanguageOption>,
-    modifier: Modifier = Modifier
+    currentlySelected: AppLanguage?,
+    languages: List<AppLanguage>,
+    modifier: Modifier = Modifier,
+    onSelect: (AppLanguage) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
-    // Retrieve the currently configured app locale.
-    // If no app-specific locale is set, LocaleListCompat.get(0) returns null,
-    // so we safely fall back to a default (e.g., "en").
-    val currentLocaleTag = AppCompatDelegate.getApplicationLocales().get(0)?.toLanguageTag()
-    // Compare to options. if not found, fallback to first, which should be system default.
-    val selectedLanguage = languages.firstOrNull { option ->
-        val languageCode = option.languageCode
-        if (currentLocaleTag.isNullOrBlank()) { languageCode == null }
-        else {
-            languageCode != null && (
-                    currentLocaleTag.equals(
-                            languageCode, ignoreCase = true) ||
-                            currentLocaleTag.startsWith("$languageCode-", ignoreCase = true) ||
-                            languageCode.startsWith("$currentLocaleTag-", ignoreCase = true)
-                    )
-        }
-    } ?: languages.firstOrNull()
     Box(modifier = modifier) {
         Button(onClick = { expanded = true }) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                selectedLanguage?.flagResId?.let { flag ->
+                currentlySelected?.flagRes?.let { flag ->
                     Image(
                         painter = painterResource(flag),
                         contentDescription = null,
                         modifier = Modifier.size(24.dp)
                     )
                 } ?: Text("🌐") // if no flag, put a globe
-                Text(selectedLanguage?.name ?: "Language")
+                if (currentlySelected != null) { Text(stringResource(currentlySelected.labelRes)) }
+                else { Text("Language") }
             }
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
@@ -65,22 +52,17 @@ fun LanguageSelectorButton(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            option.flagResId?.let { flag ->
+                            option.flagRes?.let { flag ->
                                 Image(
                                     painter = painterResource(flag),
                                     contentDescription = null,
                                     modifier = Modifier.size(24.dp)
                                 )
                             } ?: Text("🌐")
-                            Text(option.name)
+                            Text(stringResource(option.labelRes))
                         }
                     },
-                    onClick = {
-                        expanded = false
-                        AppCompatDelegate.setApplicationLocales(
-                            LocaleListCompat.forLanguageTags(option.languageCode.orEmpty())
-                        )
-                    }
+                    onClick = { expanded = false; onSelect(option) }
                 )
             }
         }

@@ -133,6 +133,11 @@
     <string name="settings_screen_keepscreenon_switch_title">Manter Ecrã Ligado</string>
     <string name="settings_screen_keepscreenon_switch_description">Manter o ecrã ligado enquando usa a aplicação</string>
     <string name="settings_component_singlefromlist_current">Atualmente selecionado</string>
+    <string name="application_settings_language_exit_button">Sair</string>
+    <string name="application_settings_language_list_title">Escolha uma linguagem...</string>
+    <string name="application_settings_language_button_text">Selecionar linguagem</string>
+    <string name="application_settings_language_description">Linguagem para usar na aplicação</string>
+    <string name="application_settings_language_title">Linguagem</string>
 
 
 </resources>
