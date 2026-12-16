@@ -138,6 +138,5 @@
     <string name="application_settings_language_button_text">Selecionar linguagem</string>
     <string name="application_settings_language_description">Linguagem para usar na aplicação</string>
     <string name="application_settings_language_title">Linguagem</string>
-
-
+    <string name="reports_no_reports_to_show">Nenhuma ocorrência para mostrar</string>
 </resources>

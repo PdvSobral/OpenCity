@@ -142,4 +142,5 @@
     <string name="application_settings_language_button_text">Select language</string>
     <string name="application_settings_language_description">Language to use for the application</string>
     <string name="application_settings_language_title">Language</string>
+    <string name="reports_no_reports_to_show">No reports to show</string>
 </resources>

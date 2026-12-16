@@ -14,10 +14,12 @@ import com.example.opencity.models.ReportStatus
 import com.example.opencity.models.toColourValue
 import com.example.opencity.models.toStringRes
 import com.example.opencity.ui.components.TopBar
+import com.example.opencity.ui.view_models.ReportsViewModel
 
 
 @Composable
 fun ReportDetailScreen(
+    viewModel: ReportsViewModel,
     reportId: Int,
     onReturn: () -> Unit,
 ) {

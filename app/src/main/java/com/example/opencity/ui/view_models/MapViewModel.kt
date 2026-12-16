@@ -32,6 +32,7 @@ class MapViewModel(
     private val _uiState = MutableStateFlow<MapViewUiState>(MapViewUiState.Loading)
     private val _compassOrientation = MutableStateFlow(MapOrientationMode.NORTH_UP)
 
+    val uiState: StateFlow<MapViewUiState> = _uiState.asStateFlow()
     val compassOrientation: StateFlow<MapOrientationMode> = _compassOrientation.asStateFlow()
 
     init { carregar() }

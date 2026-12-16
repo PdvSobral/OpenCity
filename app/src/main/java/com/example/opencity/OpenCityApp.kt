@@ -46,6 +46,7 @@ import com.example.opencity.ui.screens.ReportDetailScreen
 import com.example.opencity.ui.screens.SecuritySettingsScreen
 import com.example.opencity.ui.view_models.ApplicationSettingsViewModel
 import com.example.opencity.ui.view_models.MapViewModel
+import com.example.opencity.ui.view_models.ReportsViewModel
 
 
 private val TOP_LEVEL_ROUTES : List<TopLevelRoute> = listOf(
@@ -71,6 +72,7 @@ fun OpenCityApp(appContainer: AppContainer, keepScreenOn: Boolean) {
     // From what I gather, if whithin a module {}, viewModel {} is auto lazy
     // are we whithin a module? No idea. Did I test it? Kinda. Di-d I find an answer? Not really.
     val mapModel = viewModel { MapViewModel(appContainer.settingsRepository, appContainer.reportsRepository) }
+    val reportsModel = viewModel { ReportsViewModel(reportsRepo = appContainer.reportsRepository) }
     val appSetgnsModel = viewModel { ApplicationSettingsViewModel(appContainer.settingsRepository, appContainer.languageRepository) }
 
     val navigationStack = remember { NavigationStack<Any>(MapNavRoute) }
@@ -114,7 +116,8 @@ fun OpenCityApp(appContainer: AppContainer, keepScreenOn: Boolean) {
             onBack = { handleBack() },
             entryProvider = entryProvider {
                 entry<MapNavRoute>{ MapScreen(onCreateReport = {}, mapViewModel=mapModel) }
-                entry<ReportsNavRoute>{ ReportsScreen(onReportClick = { navigationStack.add(ReportNavSubRouteReportDetail(it)) }) }
+                entry<ReportsNavRoute>{ ReportsScreen(viewModel = reportsModel, onReportClick = { navigationStack.add(ReportNavSubRouteReportDetail(reportId = it)) }) }
+                entry<ReportNavSubRouteReportDetail> { ReportDetailScreen(viewModel = reportsModel, onReturn = { navigationStack.removeLast() }, reportId = it.reportId) }
                 entry<NotificationsNavRoute>{ NotificationsScreen() }
                 entry<AccountNavRoute>{
                     AccountScreen(
@@ -139,12 +142,6 @@ fun OpenCityApp(appContainer: AppContainer, keepScreenOn: Boolean) {
                     SecuritySettingsScreen(
                         onReturn = { navigationStack.removeLast() },
                         settingsRepo = settingsRepo
-                    )
-                }
-                entry<ReportNavSubRouteReportDetail> {
-                    ReportDetailScreen(
-                        onReturn = { navigationStack.removeLast() },
-                        reportId = it.reportId
                     )
                 }
             },
