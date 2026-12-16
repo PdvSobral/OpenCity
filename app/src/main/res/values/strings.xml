@@ -5,7 +5,7 @@
     <string name="language_english">English</string>
     <string name="language_portuguese">Portuguese</string>
 
-    <string name="checking_server_title">Checking server...</string>
+    <string name="checking_server_title">Checking server…</string>
     <string name="checking_server_message">Please wait while the server is checked.</string>
     <string name="server_check_failed_title">Server check failed</string>
     <string name="server_check_failed_message">Could not verify this server. It may be unavailable or may not provide the expected API.</string>
@@ -54,17 +54,17 @@
     <string name="account_settings_notifications_subtitle">Manage Manage report and activity notification</string>
     <string name="account_settings_security_title">Security</string>
     <string name="account_settings_security_subtitle">Manage your password and login methods</string>
-    <string name="account_settings_application_settings_title">Appplication settings</string>
+    <string name="account_settings_application_settings_title">Application settings</string>
     <string name="account_settings_application_settings_subtitle">Theme, map, offline data, and preferences</string>
     <string name="account_section_other_section">Other</string>
     <string name="account_section_other_title">About OpenCity</string>
     <string name="account_section_other_subtitle">Terms of use, licenses, and project information</string>
     <string name="application_settings_screen_top_bar_title">Application Settings</string>
-    <string name="application_settings_screen_top_bar_description">Costumize your OpenCity experience</string>
+    <string name="application_settings_screen_top_bar_description">Customize your OpenCity experience</string>
     <string name="notification_settings_screen_top_bar_title">Notification Settings</string>
-    <string name="notification_settings_screen_top_bar_description">Costumize the notification you receive</string>
+    <string name="notification_settings_screen_top_bar_description">Customize the notification you receive</string>
     <string name="security_settings_screen_top_bar_title">Security Settings</string>
-    <string name="security_settings_screen_top_bar_description">Costumize your security settings</string>
+    <string name="security_settings_screen_top_bar_description">Customize your security settings</string>
     <string name="settings_screen_appearance_section">Appearance</string>
     <string name="settings_screen_interface_mode_title">Interface mode</string>
     <string name="settings_screen_interface_mode_description">Choose the appearance style of the app</string>
@@ -126,7 +126,7 @@
     <string name="report_detail_actions">Report actions</string>
     <string name="report_detail_sign_in">Sign in to comment, confirm or dispute this report.</string>
     <string name="report_detail_confirm">Confirm validity</string>
-    <string name="report_detail_dispute">Reportar</string>
+    <string name="report_detail_dispute">Report</string>
     <string name="report_detail_follow">Follow report</string>
     <string name="report_detail_following">Following report</string>
     <string name="report_detail_comments">Comments (%1$d)</string>
@@ -138,7 +138,7 @@
     <string name="settings_screen_keepscreenon_switch_description">Keep screen on while using the app</string>
     <string name="settings_component_singlefromlist_current">Currently selected</string>
     <string name="application_settings_language_exit_button">Exit</string>
-    <string name="application_settings_language_list_title">Choose a language...</string>
+    <string name="application_settings_language_list_title">Choose a language…</string>
     <string name="application_settings_language_button_text">Select language</string>
     <string name="application_settings_language_description">Language to use for the application</string>
     <string name="application_settings_language_title">Language</string>

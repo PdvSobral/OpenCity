@@ -29,9 +29,9 @@ class ApplicationSettingsViewModel(
     val currentSettings: StateFlow<AppSettings> = _currentSettings.asStateFlow()
 
     // carrega os dados uma vez, quando o ViewModel é criado
-    init { carregar() }
+    init { init() }
 
-    private fun carregar() {
+    private fun init() {
         viewModelScope.launch {
             _uiState.value = ApplicationSettingsViewUiState.Loading
             settingsRepo.getSettings().catch { e ->

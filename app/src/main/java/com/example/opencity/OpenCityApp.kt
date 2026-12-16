@@ -73,7 +73,7 @@ fun OpenCityApp(appContainer: AppContainer, keepScreenOn: Boolean) {
     // are we whithin a module? No idea. Did I test it? Kinda. Di-d I find an answer? Not really.
     val mapModel = viewModel { MapViewModel(appContainer.settingsRepository, appContainer.reportsRepository) }
     val reportsModel = viewModel { ReportsViewModel(reportsRepo = appContainer.reportsRepository) }
-    val appSetgnsModel = viewModel { ApplicationSettingsViewModel(appContainer.settingsRepository, appContainer.languageRepository) }
+    val appSettingsModel = viewModel { ApplicationSettingsViewModel(appContainer.settingsRepository, appContainer.languageRepository) }
 
     val navigationStack = remember { NavigationStack<Any>(MapNavRoute) }
     val context = LocalContext.current
@@ -115,7 +115,7 @@ fun OpenCityApp(appContainer: AppContainer, keepScreenOn: Boolean) {
             // still, it might be wrong and think it can when it cannot, so be ready anyway
             onBack = { handleBack() },
             entryProvider = entryProvider {
-                entry<MapNavRoute>{ MapScreen(onCreateReport = {}, mapViewModel=mapModel) }
+                entry<MapNavRoute>{ MapScreen(onCreateReport = {}, viewModel=mapModel) }
                 entry<ReportsNavRoute>{ ReportsScreen(viewModel = reportsModel, onReportClick = { navigationStack.add(ReportNavSubRouteReportDetail(reportId = it)) }) }
                 entry<ReportNavSubRouteReportDetail> { ReportDetailScreen(viewModel = reportsModel, onReturn = { navigationStack.removeLast() }, reportId = it.reportId) }
                 entry<NotificationsNavRoute>{ NotificationsScreen() }
@@ -129,7 +129,7 @@ fun OpenCityApp(appContainer: AppContainer, keepScreenOn: Boolean) {
                 entry<AccountNavSubRouteApplicationSettings>{
                     ApplicationSettingsScreen(
                         onReturn = { navigationStack.removeLast() },
-                        viewModel = appSetgnsModel
+                        viewModel = appSettingsModel
                     )
                 }
                 entry<AccountNavSubRouteNotificationSettings>{

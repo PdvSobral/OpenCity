@@ -42,9 +42,9 @@ class MainViewModel(
     val keepScreenOn: StateFlow<Boolean> = _keepScreenOn.asStateFlow()
 
     // carrega os dados uma vez, quando o ViewModel é criado
-    init { carregar() }
+    init { init() }
 
-    private fun carregar() {
+    private fun init() {
         viewModelScope.launch {
             _uiState.value = MainViewUiState.Loading
             settingsRepo.getSettings().catch { e ->

@@ -7,7 +7,7 @@
     <string name="http_dialog_message">Este endereço usa HTTP, o qual não encripta os seus dados. A sua conecção pode ser observada ou alterada. Use HTTPS se o servidor o suportar.</string>
     <string name="continue_with_http">Continuar com HTTP</string>
     <string name="go_back">Voltar atrás</string>
-    <string name="checking_server_title">Confirmando o servidor...</string>
+    <string name="checking_server_title">Confirmando o servidor…</string>
     <string name="checking_server_message">Por favor espere enquanto o servidor é confirmado.</string>
     <string name="server_check_failed_title">Confirmação do servidor falhada!</string>
     <string name="server_check_failed_message">Não foi possível confirmar o servidor. Este pode estar inoperacional ou não fornecer a API esperada.</string>
@@ -134,7 +134,7 @@
     <string name="settings_screen_keepscreenon_switch_description">Manter o ecrã ligado enquando usa a aplicação</string>
     <string name="settings_component_singlefromlist_current">Atualmente selecionado</string>
     <string name="application_settings_language_exit_button">Sair</string>
-    <string name="application_settings_language_list_title">Escolha uma linguagem...</string>
+    <string name="application_settings_language_list_title">Escolha uma linguagem…</string>
     <string name="application_settings_language_button_text">Selecionar linguagem</string>
     <string name="application_settings_language_description">Linguagem para usar na aplicação</string>
     <string name="application_settings_language_title">Linguagem</string>

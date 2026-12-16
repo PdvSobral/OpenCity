@@ -34,9 +34,9 @@ class MainActivity : AppCompatActivity() {
                 serverRepository = appContainer.serverRepository,
                 setBaseUrl = appContainer::changeBaseUrl)
             }
-            val uiState by viewModel.uiState.collectAsStateWithLifecycle();
-            val theme by viewModel.theme.collectAsStateWithLifecycle();
-            val keepScreenOn by viewModel.keepScreenOn.collectAsStateWithLifecycle();
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val theme by viewModel.theme.collectAsStateWithLifecycle()
+            val keepScreenOn by viewModel.keepScreenOn.collectAsStateWithLifecycle()
 
             OpenCityTheme(
                 darkTheme = when (theme) {

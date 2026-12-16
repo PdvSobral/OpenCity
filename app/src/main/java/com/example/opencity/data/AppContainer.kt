@@ -18,7 +18,7 @@ import android.util.Log
 class OpenCityApplication : Application() {
     lateinit var container: AppContainer
     override fun onCreate() {
-        super.onCreate();
+        super.onCreate()
         container = AppContainer(this)
     }
 }

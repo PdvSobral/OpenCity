@@ -71,7 +71,7 @@ fun <T> SettingsSingleFromList(
     }
     if (showLanguageDialog) {
         ListDialog(
-            itens = itemList,
+            items = itemList,
             selectedLanguage = currentItem,
             listTittle = listTittle,
             listButtonText = listButtonText,
@@ -83,7 +83,7 @@ fun <T> SettingsSingleFromList(
 
 @Composable
 private fun <T> ListDialog(
-    itens: List<SettingsListOption<T>>,
+    items: List<SettingsListOption<T>>,
     selectedLanguage: SettingsListOption<T>,
     onItemSelected: (SettingsListOption<T>) -> Unit,
     onDismiss: () -> Unit,
@@ -95,7 +95,7 @@ private fun <T> ListDialog(
         title = { Text(listTittle) },
         text = {
             LazyColumn {
-                items(itens) { language ->
+                items(items) { language ->
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()

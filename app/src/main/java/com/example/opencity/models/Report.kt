@@ -1,6 +1,5 @@
 package com.example.opencity.models
 
-import android.content.Context
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -21,7 +20,6 @@ data class Report(
     val date: String
 )
 
-@Suppress("unused") // The enum, even if not used, has to have all the states
 enum class ReportStatus {
     REPORTED,       // Default, when reported
     CONFIRMED,      // Other users confirmed / admins aproved it
@@ -32,20 +30,6 @@ enum class ReportStatus {
     UNKNOWN         // Used for when the status returned in the API is not recognized
 }
 
-@Deprecated(
-    message = "Use toStringValue(context) to get a translatable string.",
-    level = DeprecationLevel.WARNING
-)
-fun ReportStatus.toStringValue(): String = when (this) {
-    ReportStatus.REPORTED -> "In progress"
-    ReportStatus.CONFIRMED -> ""
-    ReportStatus.IN_RESOLUTION -> "In resolution"
-    ReportStatus.RESOLVED -> "Resolved"
-    ReportStatus.DENIED -> ""
-    else -> {"UNDEFINED"}
-}
-
-fun ReportStatus.toStringValue(context: Context): String = context.getString(this.toStringRes())
 
 fun ReportStatus.toStringRes(): Int = when (this) {
     ReportStatus.REPORTED -> R.string.report_status_reported

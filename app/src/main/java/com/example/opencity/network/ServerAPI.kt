@@ -1,9 +1,9 @@
-package com.example.opencity.network;
+package com.example.opencity.network
 
 import com.example.opencity.models.api.ServerStatus
-import com.example.opencity.models.Report;
+import com.example.opencity.models.Report
 
-import retrofit2.http.GET;
+import retrofit2.http.GET
 
 interface ServerAPI {
     @GET("status/")

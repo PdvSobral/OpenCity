@@ -35,9 +35,9 @@ class MapViewModel(
     val uiState: StateFlow<MapViewUiState> = _uiState.asStateFlow()
     val compassOrientation: StateFlow<MapOrientationMode> = _compassOrientation.asStateFlow()
 
-    init { carregar() }
+    init { init() }
 
-    private fun carregar() {
+    private fun init() {
         viewModelScope.launch {
             _uiState.value = MapViewUiState.Loading
             settingsRepo.getSettings().catch { e ->

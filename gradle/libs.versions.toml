@@ -1,12 +1,14 @@
 [versions]
 agp = "9.5.3"
-coreKtx = "1.19.1"
+coreKtx = "1.20.0"
 junit = "4.13.2"
 junitVersion = "1.3.0"
 espressoCore = "3.7.0"
 lifecycleRuntimeKtx = "2.11.1"
 activityCompose = "1.13.0"
 kotlin = "2.5.0"
+# To use composeBom that is above this version, we would need to target 37.1 or 37.2
+#noinspection GradleDependency
 composeBom = "2026.09.00"
 navigation3 = "1.2.2"
 appcompat = "1.8.0"
@@ -14,7 +16,7 @@ room3Common = "3.0.3"
 room3Runtime = "3.0.3"
 datastorePreferences = "1.3.0"
 retrofit = "3.0.0"
-kotlinJsonSerialization = "1.9.0"
+kotlinJsonSerialization = "1.13.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

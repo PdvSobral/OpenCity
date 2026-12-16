@@ -11,7 +11,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -22,7 +21,6 @@ import com.example.opencity.ui.components.settings.SettingsAction
 import com.example.opencity.ui.components.settings.SettingsSection
 import com.example.opencity.data.AppSettings
 import com.example.opencity.data.AppSettingsInterface
-import kotlinx.coroutines.CoroutineScope
 
 
 @Composable
@@ -31,7 +29,6 @@ fun SecuritySettingsScreen(
     onReturn: () -> Unit = {},
     settingsRepo: AppSettingsInterface
 ) {
-    val scope: CoroutineScope = rememberCoroutineScope()
     val settings by produceState<AppSettings?>(initialValue = null, key1 = settingsRepo) { settingsRepo.getSettings().collect { value = it } }
     val currentSettings = settings
     if (currentSettings == null) {

@@ -19,9 +19,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -39,21 +37,12 @@ import com.example.opencity.ui.components.settings.SettingsSingleFromMultiple
 import com.example.opencity.ui.components.settings.SettingsOption
 import com.example.opencity.models.enums.DarkModeType
 import com.example.opencity.models.enums.MapOrientationMode
-import com.example.opencity.data.AppSettings
-import com.example.opencity.data.AppSettingsInterface
-import com.example.opencity.data.LanguageRepositoryInterface
-import com.example.opencity.data.Settings
 import com.example.opencity.ui.components.settings.SettingsListOption
 import com.example.opencity.ui.components.settings.SettingsSingleFromList
 import com.example.opencity.ui.view_models.ApplicationSettingsViewModel
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
-import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.opencity.OpenCityApp
 import com.example.opencity.models.AppLanguage
 import com.example.opencity.ui.view_models.ui_states.ApplicationSettingsViewUiState
-import com.example.opencity.ui.view_models.ui_states.MainViewUiState
 
 
 @Composable
@@ -162,9 +151,9 @@ fun ApplicationSettingsScreen(
                                     listTittle = stringResource(R.string.application_settings_language_list_title),
                                     listButtonText = stringResource(R.string.application_settings_language_exit_button),
                                     currentItem = viewModel.getAppLanguage()?.let { SettingsListOption(it.tag, stringResource(it.labelRes)) } ?: SettingsListOption("", stringResource(R.string.language_system_default)),
-                                    itemList = viewModel.getLanguages().map { language -> SettingsListOption(value = language.tag, optionString = stringResource(language.labelRes),) },
+                                    itemList = viewModel.getLanguages().map { language -> SettingsListOption(value = language.tag, optionString = stringResource(language.labelRes)) },
                                     // not very beautiful, but works. resets the app
-                                    onValueSelected = { sixseven -> viewModel.setAppLanguage(AppLanguage(labelRes = R.string.language_system_default, tag = sixseven, flagRes = null)) }
+                                    onValueSelected = { value -> viewModel.setAppLanguage(AppLanguage(labelRes = R.string.language_system_default, tag = value, flagRes = null)) }
                                 )
                             }
                         }

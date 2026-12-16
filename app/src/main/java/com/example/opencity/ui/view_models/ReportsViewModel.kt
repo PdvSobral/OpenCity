@@ -3,20 +3,14 @@ package com.example.opencity.ui.view_models
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.opencity.models.Report
-import com.example.opencity.models.enums.MapOrientationMode
-import com.example.opencity.data.AppSettingsInterface
 import com.example.opencity.data.ReportsError
 import com.example.opencity.data.ReportsRepositoryInterface
 import com.example.opencity.data.ReportsRepositoryResult
-import com.example.opencity.ui.view_models.MapReportResult.*
-import com.example.opencity.ui.view_models.ui_states.MapViewUiState
 import com.example.opencity.ui.view_models.ui_states.ReportsViewUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
-import java.io.IOException
 
 
 sealed interface ReportsViewModelResult<out T> {
@@ -36,9 +30,9 @@ class ReportsViewModel(
     val uiState: StateFlow<ReportsViewUiState> = _uiState.asStateFlow()
     val reportsList: StateFlow<ReportsViewModelResult<List<Report>>> = _reportsList.asStateFlow()
 
-    init { carregar() }
+    init { init() }
 
-    private fun carregar() {
+    private fun init() {
         viewModelScope.launch {
             _uiState.value = ReportsViewUiState.Loading
             // in case we need to do something

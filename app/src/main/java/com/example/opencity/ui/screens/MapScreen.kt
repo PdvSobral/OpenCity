@@ -47,16 +47,18 @@ import com.example.opencity.ui.view_models.MapViewModel
 @Composable
 fun MapScreen(
     onCreateReport: () -> Unit,
-    mapViewModel: MapViewModel,
+    viewModel: MapViewModel,
 ) {
     var selectedMarker by remember { mutableStateOf<Int?>(null) }
     var selectedReport by remember { mutableStateOf<MapReportResult?>(null) }
+
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(selectedMarker) {
         selectedReport = null
-        selectedMarker?.let { reportId -> selectedReport = mapViewModel.getReportById(reportId) }
+        selectedMarker?.let { reportId -> selectedReport = viewModel.getReportById(reportId) }
     }
 
-    val compassOrientation by mapViewModel.compassOrientation.collectAsStateWithLifecycle();
+    val compassOrientation by viewModel.compassOrientation.collectAsStateWithLifecycle()
 
     Column(modifier = Modifier.fillMaxSize().padding(all = 0.dp)) {
         // UI for when a marker is "clicked"
