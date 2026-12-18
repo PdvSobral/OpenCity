@@ -89,8 +89,6 @@
     <string name="settings_screen_map_manual_section_description">Permitir a rotação manual livre do mapa</string>
     <string name="settings_screen_map_compass_section_title">Bússola</string>
     <string name="settings_screen_map_compass_section_description">Rodar o mapa de acordo com a bússola interna do dispositivo</string>
-    <string name="settings_screen_heatmap_section_title">Mapa térmico</string>
-    <string name="settings_screen_heatmap_section_description">Mostrar áreas com grande concentração de relatórios</string>
     <string name="settings_screen_offline_section_title">Mapa offline</string>
     <string name="settings_screen_offline_section_description">Descarregar e gerir áreas de mapas offline</string>
     <string name="settings_screen_offline_section_button">Gerir</string>
@@ -139,4 +137,5 @@
     <string name="application_settings_language_description">Linguagem para usar na aplicação</string>
     <string name="application_settings_language_title">Linguagem</string>
     <string name="reports_no_reports_to_show">Nenhuma ocorrência para mostrar</string>
+    <string name="report_detail_report_not_found">Ocorrência não encontrada</string>
 </resources>

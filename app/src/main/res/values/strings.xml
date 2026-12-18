@@ -94,8 +94,6 @@
     <string name="settings_screen_map_manual_section_description">Allow for free manual rotation of the map</string>
     <string name="settings_screen_map_compass_section_title">Compass</string>
     <string name="settings_screen_map_compass_section_description">Rotate the map according to the device\'s internal compass</string>
-    <string name="settings_screen_heatmap_section_title">Heatmap</string>
-    <string name="settings_screen_heatmap_section_description">Show areas with a high concentration of reports</string>
     <string name="settings_screen_offline_section_title">Offline maps</string>
     <string name="settings_screen_offline_section_description">Download and manage offline map areas</string>
     <string name="settings_screen_offline_section_button">Manage</string>
@@ -143,4 +141,5 @@
     <string name="application_settings_language_description">Language to use for the application</string>
     <string name="application_settings_language_title">Language</string>
     <string name="reports_no_reports_to_show">No reports to show</string>
+    <string name="report_detail_report_not_found">Report not found</string>
 </resources>

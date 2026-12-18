@@ -9,7 +9,7 @@ import com.example.opencity.data.Settings
 import com.example.opencity.models.AppLanguage
 import com.example.opencity.models.enums.DarkModeType
 import com.example.opencity.models.enums.MapOrientationMode
-import com.example.opencity.ui.view_models.ui_states.ApplicationSettingsViewUiState
+import com.example.opencity.ui.view_models.ui_states.SettingsViewUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,14 +18,14 @@ import kotlinx.coroutines.launch
 import java.io.IOException
 
 
-class ApplicationSettingsViewModel(
+class SettingsViewModel(
     private val settingsRepo: AppSettingsInterface,
     private val languageRepository: LanguageRepositoryInterface,
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow<ApplicationSettingsViewUiState>(ApplicationSettingsViewUiState.Loading)
+    private val _uiState = MutableStateFlow<SettingsViewUiState>(SettingsViewUiState.Loading)
     private val _currentSettings = MutableStateFlow(AppSettings()) // Loads defaults
 
-    val uiState: StateFlow<ApplicationSettingsViewUiState> = _uiState.asStateFlow()
+    val uiState: StateFlow<SettingsViewUiState> = _uiState.asStateFlow()
     val currentSettings: StateFlow<AppSettings> = _currentSettings.asStateFlow()
 
     // carrega os dados uma vez, quando o ViewModel é criado
@@ -33,13 +33,13 @@ class ApplicationSettingsViewModel(
 
     private fun init() {
         viewModelScope.launch {
-            _uiState.value = ApplicationSettingsViewUiState.Loading
+            _uiState.value = SettingsViewUiState.Loading
             settingsRepo.getSettings().catch { e ->
-                if (e is IOException) { _uiState.value = ApplicationSettingsViewUiState.Error("Error when loading settings!") }
+                if (e is IOException) { _uiState.value = SettingsViewUiState.Error("Error when loading settings!") }
                 else { throw e }
             }.collect { settings ->
                 _currentSettings.value = settings
-                _uiState.value = ApplicationSettingsViewUiState.Success
+                _uiState.value = SettingsViewUiState.Success
             }
         }
     }

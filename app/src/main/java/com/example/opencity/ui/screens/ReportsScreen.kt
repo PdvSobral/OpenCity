@@ -33,7 +33,7 @@ fun ReportsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val reports by viewModel.reportsList.collectAsStateWithLifecycle() // ReportsViewModelResult<List<Report>>
-    LaunchedEffect(viewModel) { viewModel.refreshReports() } // Lauches once on COMPOSITION, not on REcomposition
+    LaunchedEffect(viewModel) { viewModel.refreshReports() } // Lauches once on COMPOSITION, not on REcomposition. Also on viewModel change
 
     when (uiState) {
         // TODO: make the loading screen

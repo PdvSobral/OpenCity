@@ -44,7 +44,7 @@ import com.example.opencity.ui.screens.ReportsScreen
 import com.example.opencity.ui.screens.NotificationSettingsScreen
 import com.example.opencity.ui.screens.ReportDetailScreen
 import com.example.opencity.ui.screens.SecuritySettingsScreen
-import com.example.opencity.ui.view_models.ApplicationSettingsViewModel
+import com.example.opencity.ui.view_models.SettingsViewModel
 import com.example.opencity.ui.view_models.MapViewModel
 import com.example.opencity.ui.view_models.ReportsViewModel
 
@@ -73,7 +73,7 @@ fun OpenCityApp(appContainer: AppContainer, keepScreenOn: Boolean) {
     // are we whithin a module? No idea. Did I test it? Kinda. Di-d I find an answer? Not really.
     val mapModel = viewModel { MapViewModel(appContainer.settingsRepository, appContainer.reportsRepository) }
     val reportsModel = viewModel { ReportsViewModel(reportsRepo = appContainer.reportsRepository) }
-    val appSettingsModel = viewModel { ApplicationSettingsViewModel(appContainer.settingsRepository, appContainer.languageRepository) }
+    val settingsModel = viewModel { SettingsViewModel(appContainer.settingsRepository, appContainer.languageRepository) }
 
     val navigationStack = remember { NavigationStack<Any>(MapNavRoute) }
     val context = LocalContext.current
@@ -119,31 +119,10 @@ fun OpenCityApp(appContainer: AppContainer, keepScreenOn: Boolean) {
                 entry<ReportsNavRoute>{ ReportsScreen(viewModel = reportsModel, onReportClick = { navigationStack.add(ReportNavSubRouteReportDetail(reportId = it)) }) }
                 entry<ReportNavSubRouteReportDetail> { ReportDetailScreen(viewModel = reportsModel, onReturn = { navigationStack.removeLast() }, reportId = it.reportId) }
                 entry<NotificationsNavRoute>{ NotificationsScreen() }
-                entry<AccountNavRoute>{
-                    AccountScreen(
-                        onAppSettings = { navigationStack.add(AccountNavSubRouteApplicationSettings) },
-                        onNotificationSettings = { navigationStack.add(AccountNavSubRouteNotificationSettings) },
-                        onSecuritySettings = { navigationStack.add(AccountNavSubRouteSecuritySettings) }
-                    )
-                }
-                entry<AccountNavSubRouteApplicationSettings>{
-                    ApplicationSettingsScreen(
-                        onReturn = { navigationStack.removeLast() },
-                        viewModel = appSettingsModel
-                    )
-                }
-                entry<AccountNavSubRouteNotificationSettings>{
-                    NotificationSettingsScreen(
-                        onReturn = { navigationStack.removeLast() },
-                        settingsRepo = settingsRepo
-                    )
-                }
-                entry<AccountNavSubRouteSecuritySettings>{
-                    SecuritySettingsScreen(
-                        onReturn = { navigationStack.removeLast() },
-                        settingsRepo = settingsRepo
-                    )
-                }
+                entry<AccountNavRoute>{ AccountScreen(onAppSettings = { navigationStack.add(AccountNavSubRouteApplicationSettings) }, onNotificationSettings = { navigationStack.add(AccountNavSubRouteNotificationSettings) }, onSecuritySettings = { navigationStack.add(AccountNavSubRouteSecuritySettings) } ) }
+                entry<AccountNavSubRouteApplicationSettings>{ ApplicationSettingsScreen(onReturn = { navigationStack.removeLast() }, viewModel = settingsModel) }
+                entry<AccountNavSubRouteNotificationSettings>{ NotificationSettingsScreen(onReturn = { navigationStack.removeLast() }, viewModel = settingsModel) }
+                entry<AccountNavSubRouteSecuritySettings>{ SecuritySettingsScreen(onReturn = { navigationStack.removeLast() }, viewModel = settingsModel) }
             },
         )
     }

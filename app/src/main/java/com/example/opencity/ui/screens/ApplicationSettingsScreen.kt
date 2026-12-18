@@ -39,10 +39,10 @@ import com.example.opencity.models.enums.DarkModeType
 import com.example.opencity.models.enums.MapOrientationMode
 import com.example.opencity.ui.components.settings.SettingsListOption
 import com.example.opencity.ui.components.settings.SettingsSingleFromList
-import com.example.opencity.ui.view_models.ApplicationSettingsViewModel
+import com.example.opencity.ui.view_models.SettingsViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.opencity.models.AppLanguage
-import com.example.opencity.ui.view_models.ui_states.ApplicationSettingsViewUiState
+import com.example.opencity.ui.view_models.ui_states.SettingsViewUiState
 
 
 @Composable
@@ -50,22 +50,18 @@ fun ApplicationSettingsScreen(
     onManageMarkers: () -> Unit = {},
     onOfflineMaps: () -> Unit = {},
     onReturn: () -> Unit = {},
-    viewModel: ApplicationSettingsViewModel,
+    viewModel: SettingsViewModel,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val currentSettings by viewModel.currentSettings.collectAsStateWithLifecycle()
 
-
     var animationsEnabled by rememberSaveable { mutableStateOf(true) }
-    var heatmapEnabled by rememberSaveable { mutableStateOf(false) }
-    var pathTracingEnabled by rememberSaveable { mutableStateOf(false) }
-
 
     when (uiState) {
         // TODO: make the loading screen
-        is ApplicationSettingsViewUiState.Loading -> { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
-        is ApplicationSettingsViewUiState.Error -> TODO()
-        is ApplicationSettingsViewUiState.Success -> {
+        is SettingsViewUiState.Loading -> { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
+        is SettingsViewUiState.Error -> TODO()
+        is SettingsViewUiState.Success -> {
             var showConfirmation by remember { mutableStateOf(false) }
             // Composable for onServerConfiguration
             if (showConfirmation) {
@@ -183,26 +179,13 @@ fun ApplicationSettingsScreen(
                                     onValueSelected = { viewModel.setMapOrientationMode(it) }
                                 )
                                 SettingsDivider()
-                                SettingsSwitch(
-                                    title = stringResource(R.string. settings_screen_heatmap_section_title),
-                                    description = stringResource(R.string. settings_screen_heatmap_section_description),
-                                    checked = heatmapEnabled,
-                                    onCheckedChange = { heatmapEnabled = it }
-                                )
-                                SettingsDivider()
-                                SettingsSwitch(
-                                    title = "Path tracing",       // nao traduzi porque vai ser para tirar
-                                    description = "Show paths and routes on the map",
-                                    checked = pathTracingEnabled,
-                                    onCheckedChange = { pathTracingEnabled = it }
-                                )
-                                SettingsDivider()
                                 SettingsAction(
                                     title = stringResource(R.string. settings_screen_offline_section_title),
                                     description = stringResource(R.string. settings_screen_offline_section_description),
                                     buttonText = stringResource(R.string. settings_screen_offline_section_button),
                                     onClick = onOfflineMaps
                                 )
+                                SettingsDivider()
                                 SettingsAction(
                                     title = stringResource(R.string. settings_screen_marker_section_title),
                                     description = stringResource(R.string. settings_screen_marker_section_description),
@@ -225,6 +208,6 @@ fun ApplicationSettingsScreen(
                 }
             }
         }
-        else -> throw Error("INVALID ApplicationSettingsViewUiState DETECTED!!")
+        else -> throw Error("INVALID SettingsViewModel DETECTED!!")
     }
 }
